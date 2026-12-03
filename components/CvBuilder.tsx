@@ -190,6 +190,7 @@ export default function CvBuilder() {
     try {
       await navigator.clipboard.writeText(texSource);
       setCopyState("copied");
+      track("cv_copy");
     } catch {
       setCopyState("err");
     }
@@ -197,11 +198,13 @@ export default function CvBuilder() {
   }
 
   async function openInEditor() {
+    track("cv_open", { x: "editor" });
     const LZString = (await import("lz-string")).default;
     window.open(`/tools/preview#s=${LZString.compressToEncodedURIComponent(texSource)}`, "_blank", "noopener");
   }
 
   function openInOverleaf() {
+    track("cv_open", { x: "overleaf" });
     // Overleaf's documented "open a snippet" endpoint: a form POST with `snip`.
     const form = document.createElement("form");
     form.action = "https://www.overleaf.com/docs";

@@ -32,6 +32,8 @@ export const COUNTER_TYPES = [
   "symbol_copy",    // symbol command copied (x = slug)
   "template_open",  // template opened in the editor (x = template id)
   "cv_download",    // CV builder: cv.tex downloaded
+  "cv_open",        // CV builder: opened elsewhere (x = overleaf, editor)
+  "cv_copy",        // CV builder: LaTeX source copied
 ] as const;
 export type CounterType = (typeof COUNTER_TYPES)[number];
 
