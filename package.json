@@ -14,7 +14,7 @@
     "cf:staging": "node scripts/cf-guard.mjs deploy --target=staging",
     "cf:build:prod": "node scripts/cf-guard.mjs build --target=production",
     "cf:preview:prod": "npm run cf:build:prod && opennextjs-cloudflare preview -c wrangler.production.jsonc",
-    "cf:deploy": "node scripts/cf-guard.mjs deploy --target=production",
+    "cf:deploy": "node scripts/cf-guard.mjs deploy --target=production && npm run indexnow",
     "cf:scan": "node scripts/cf-guard.mjs scan --target=production",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
