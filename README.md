@@ -52,7 +52,6 @@ and Word to LaTeX are open to everyone, which is convenient for local work.
   environment setup.
 - [`docs/cloudflare/2026-11-01-production-cutover.md`](docs/cloudflare/2026-11-01-production-cutover.md):
   move from Vercel to Cloudflare Workers, smoke test, remaining cutover steps.
-- `CLAUDE.md` / `AGENTS.md`: conventions for contributors and agents.
 
 Deploy: until the DNS cutover, latexci.com is still served by Vercel
 (`vercel deploy --prod --yes`). The Cloudflare Worker `latexci` is deployed

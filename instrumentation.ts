@@ -4,8 +4,7 @@
 // loaded, no tracer provider is registered, and Next's built-in spans stay
 // no-ops (zero overhead). With it, traces go straight to the OTLP endpoint
 // (e.g. Grafana Cloud), authenticated by OTEL_EXPORTER_OTLP_HEADERS. Both are
-// set in the Vercel project settings, never in the repo. See .claude_context.md
-// "Ops & fiabilité".
+// set in the Vercel project settings, never in the repo.
 //
 // Node.js runtime only: process.env.NEXT_RUNTIME is inlined at build time, so
 // the edge compilation of this file drops the import entirely.
