@@ -6,6 +6,7 @@ import katex from "katex";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import CopyButton from "@/components/CopyButton";
+import TrackedLink from "@/components/TrackedLink";
 import FavouriteButton from "@/components/FavouriteButton";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { CATEGORIES, type SymbolEntry, type SymbolCategory } from "@/lib/symbols";
@@ -128,7 +129,9 @@ export default async function SymbolPage({ params }: Props) {
 
   const name = displayName(sym);
   const other = caseCounterpart(sym);
-  const hero = renderMath(displayTex(sym), true);
+  // Inline mode (display math adds 1em above and below, a tall empty band in the
+  // card on phones), with \displaystyle so \sum and \int keep their display size.
+  const hero = renderMath(`\\displaystyle ${displayTex(sym)}`, false) ?? renderMath(displayTex(sym), false);
   const note = noteFor(sym.name);
   const isText = sym.category === "Text Symbols";
   // Shown code uses the real command; the render uses the KaTeX-safe stand-in.
@@ -241,7 +244,10 @@ export default async function SymbolPage({ params }: Props) {
             <div style={{ flex: 1, minWidth: 200 }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginBottom: "0.5rem" }}>
                 <code style={{ ...codeStyle, fontSize: "1rem", padding: "0.3em 0.6em" }}>{sym.command}</code>
-                <CopyButton text={sym.command} label="Copy command" />
+                <CopyButton text={sym.command} label="Copy command" event={{ t: "symbol_copy", x: canonicalSlug(sym) }} />
+                <TrackedLink href={livePreview} event="symbol_try" x={canonicalSlug(sym)} className="btn btn-sm">
+                  Try it in the live preview &rarr;
+                </TrackedLink>
                 <FavouriteButton
                   symbol={{
                     slug: canonicalSlug(sym),
@@ -260,9 +266,10 @@ export default async function SymbolPage({ params }: Props) {
           </div>
 
           <p style={{ ...para, fontSize: "0.88rem", margin: "0.75rem 0 0" }}>
-            Writing a paper? The <Link href="/tools/table" style={{ color: "var(--accent)" }}>table generator</Link> and
-            the <Link href="/tools/bibtex" style={{ color: "var(--accent)" }}>BibTeX cleaner</Link> are one click away,
-            no account.
+            Writing a paper? The <Link href="/tools/table" style={{ color: "var(--accent)" }}>table generator</Link>,
+            the <Link href="/tools/bibtex" style={{ color: "var(--accent)" }}>BibTeX cleaner</Link> and
+            the <Link href="/tools/bibtex-to-apa" style={{ color: "var(--accent)" }}>APA, MLA and IEEE formatter</Link> are
+            one click away, no account.
           </p>
 
           {/* Curated, compile-verified alternatives for the most-searched symbols */}
@@ -280,7 +287,7 @@ export default async function SymbolPage({ params }: Props) {
                         <tr key={v.code}>
                           <td>
                             <code style={codeStyle}>{v.code}</code>{" "}
-                            <CopyButton text={v.code} label="Copy" />
+                            <CopyButton text={v.code} label="Copy" event={{ t: "symbol_copy", x: `${canonicalSlug(sym)}:v${i + 1}` }} />
                             {i === 0 && <span className="note-reco">recommended</span>}
                             <div className="note-render">{variantHtml[i]
                               ? <span dangerouslySetInnerHTML={{ __html: variantHtml[i]! }} />
@@ -344,7 +351,7 @@ export default async function SymbolPage({ params }: Props) {
             </div>
           )}
           <p style={para}>
-            <Link href={livePreview} style={{ color: "var(--accent)" }}>Open this example in the live preview</Link>:
+            <TrackedLink href={livePreview} event="symbol_try" x={canonicalSlug(sym)} style={{ color: "var(--accent)" }}>Open this example in the live preview</TrackedLink>:
             it renders as you type, with no compiler and no signup.
           </p>
 

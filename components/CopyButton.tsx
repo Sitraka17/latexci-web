@@ -1,13 +1,21 @@
 "use client";
 import { useState } from "react";
+import type { CounterType } from "@/lib/counter";
+import { track } from "@/lib/track";
 
-export default function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+export default function CopyButton({ text, label = "Copy", event }: {
+  text: string;
+  label?: string;
+  /** Counted on a successful copy (lib/counter.ts). */
+  event?: { t: CounterType; x?: string };
+}) {
   const [state, setState] = useState<"idle" | "copied" | "err">("idle");
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
       setState("copied");
+      if (event) track(event.t, event.x ? { x: event.x } : {});
       setTimeout(() => setState("idle"), 2000);
     } catch {
       setState("err");
