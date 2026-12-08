@@ -29,7 +29,8 @@ export const COUNTER_TYPES = [
   "bib_clean",      // BibTeX cleaner run
   "word_convert",   // Word file converted
   "pdf_export",     // PDF compiled
-  "symbol_copy",    // symbol command copied (x = slug)
+  "symbol_copy",    // symbol command copied (x = slug, or slug:vN for a variant)
+  "symbol_try",     // symbol page → live preview (x = slug)
   "template_open",  // template opened in the editor (x = template id)
   "cv_download",    // CV builder: cv.tex downloaded
   "cv_open",        // CV builder: opened elsewhere (x = overleaf, editor)
