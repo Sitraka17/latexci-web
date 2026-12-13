@@ -111,7 +111,7 @@ export default async function TemplatePage({ params }: Props) {
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.5rem" }}>
             <h1 style={{ color: "var(--fg)", fontSize: "1.9rem", fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>
-              {t.title} LaTeX Template
+              {CV_TEMPLATE_SEO[t.id]?.h1 ?? `${t.title} LaTeX Template`}
             </h1>
           </div>
           <p style={{ ...para, marginBottom: "1.5rem" }}>{t.desc}</p>
@@ -148,6 +148,24 @@ export default async function TemplatePage({ params }: Props) {
               <span style={chip}>{lineCount} lines</span>
             </div>
           </div>
+
+          {/* CV templates: how to fill one (English ones; the French ones have the /cv-latex guide) */}
+          {t.category === "CV" && !(t.id.startsWith("cv-french") || t.id === "cv-academic-photo") && (
+            <>
+              <h2 style={h2}>How to fill this CV template</h2>
+              <ol style={{ ...para, paddingLeft: "1.3rem", listStyle: "decimal" }}>
+                <li>Open it in the editor, or paste the source into a new Overleaf project.</li>
+                <li>Replace the name, contact lines and links at the top; keep one line per item.</li>
+                <li>Fill each section in reverse chronological order, newest first, and delete the sections you do not need.</li>
+                <li>Compile with pdfLaTeX. Characters such as &amp;, %, $ and _ need a backslash in front of them (<code style={{ fontFamily: "var(--font-mono), monospace" }}>\&amp;</code>).</li>
+              </ol>
+              <p style={para}>
+                Rather fill a form? The <Link href="/tools/cv-builder" style={{ color: "var(--accent)" }}>CV builder</Link> writes
+                this layout for you and escapes the special characters
+                {t.id === "cv" ? <>; it can also import your publications from ORCID (<Link href="/orcid-to-latex-cv" style={{ color: "var(--accent)" }}>how it works</Link>)</> : null}.
+              </p>
+            </>
+          )}
 
           {/* What's included */}
           {packages.length > 0 && (
