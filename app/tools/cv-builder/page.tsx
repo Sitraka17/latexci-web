@@ -9,21 +9,22 @@ import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import "./cv.css";
 
 export const metadata: Metadata = {
-  title: "LaTeX Resume and CV Builder: Free, ATS-Friendly",
+  title: "LaTeX Resume Builder and CV Maker: Free, ATS-Friendly",
   description:
     "Build a LaTeX resume or academic CV from a form: one-page industry or research layout, English or French, ORCID import, ATS-readable PDF. Free, no signup.",
   keywords: [
     "latex resume builder", "latex resume template", "latex cv generator", "latex cv builder", "latex resume generator", "ats friendly latex resume", "academic cv latex",
     "cv latex template", "orcid cv", "générateur cv latex", "cv latex français",
+    "latex cv maker", "latex resume maker", "latex resume editor", "latex cv editor",
   ],
   alternates: { canonical: "/tools/cv-builder" },
   openGraph: {
-    title: "LaTeX Resume and CV Builder | latexci",
+    title: "LaTeX Resume Builder and CV Maker | latexci",
     description: "Fill a form, get a clean LaTeX resume or CV. Academic or industry, English or French, ORCID import.",
     url: "/tools/cv-builder",
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: "LaTeX Resume and CV Builder | latexci" },
+  twitter: { card: "summary_large_image", title: "LaTeX Resume Builder and CV Maker | latexci" },
 };
 
 const FAQS = [
@@ -42,6 +43,14 @@ const FAQS = [
   {
     q: "What does the ORCID import fill in?",
     a: "Title, journal or venue, year and DOI of each public work on your ORCID record. ORCID summaries do not include co-authors, so add them yourself before exporting.",
+  },
+  {
+    q: "Can I edit the LaTeX source myself?",
+    a: "Yes. \"Open in latexci editor\" loads the generated source into the live preview, where you edit the LaTeX and see the result as you type. \"Copy LaTeX\" and \"Download cv.tex\" give you the same source for any other editor.",
+  },
+  {
+    q: "Can I make a one-page resume?",
+    a: "Yes. The industry layout has a one-page option that keeps the resume on a single page; the academic layout runs over as many pages as your publication list needs.",
   },
   {
     q: "Academic or industry layout?",
@@ -75,7 +84,7 @@ export default function CvBuilderPage() {
       <Navbar />
       <main style={{ flex: 1 }}>
         <header className="tool-head">
-          <h1>LaTeX resume and CV builder</h1>
+          <h1>LaTeX resume builder and CV maker</h1>
           <p className="lede">
             Fill in the form, choose a layout, and get a clean LaTeX CV that compiles. Import your publications from
             ORCID, then open the result in Overleaf for the PDF. No account is needed. Built on the same layouts as our{" "}
@@ -127,6 +136,22 @@ export default function CvBuilderPage() {
             </table>
           </div>
           <p className="caption"><b>Table 1.</b> The two layouts. Both exist in English and in French.</p>
+
+          <h2>Form or template?</h2>
+          <p>
+            The builder suits a first CV or a quick update: you fill fields, the escaping and the layout are done for
+            you, and the result compiles on the first try. A template suits you when you want to change the design
+            itself (margins, fonts, section order): start from the{" "}
+            <Link href="/tools/templates/cv">academic CV template</Link> or the{" "}
+            <Link href="/tools/templates/cv-photo">one-page resume template with a photo</Link>, which are the same
+            layouts as raw LaTeX. The two meet halfway: generate your CV here, then open it in the{" "}
+            <Link href="/tools/preview">live editor</Link> and adjust the source.
+          </p>
+          <p>
+            Applying through a job portal? Read{" "}
+            <Link href="/latex-resume-ats">how applicant tracking systems read a LaTeX PDF</Link>: the tests there
+            include both layouts of this builder.
+          </p>
 
           <h2>Appendix A&ensp;Questions</h2>
           <Faq items={FAQS} name="cv-faq" />

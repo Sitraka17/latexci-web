@@ -533,13 +533,16 @@ export function templateDocumentClass(t: Template): string | null {
 // CV templates: titles in the words people search ("resume" in English,
 // French for the French templates). Titles <= 55 chars (the layout appends
 // " | latexci"), descriptions 110-158 chars; checked in lib/__tests__/cv-seo.test.ts.
-export const CV_TEMPLATE_SEO: Record<string, { title: string; description: string }> = {
+/** h1: the page heading, when the template's display name reads badly as one. */
+export const CV_TEMPLATE_SEO: Record<string, { title: string; description: string; h1?: string }> = {
   cv: {
-    title: "Academic CV LaTeX Template for Researchers (Free)",
+    title: "Free LaTeX CV Template for Academics and Researchers",
+    h1: "LaTeX CV template for academics",
     description: "Free academic CV template in LaTeX: education, positions, publications by type, grants, teaching and talks. Copy the source or edit it in the browser.",
   },
   "cv-photo": {
     title: "LaTeX Resume Template with Photo: One Page, Free",
+    h1: "LaTeX resume template with photo",
     description: "Free one-page LaTeX resume template with an optional photo: experience with results, skills, projects. Copy the source or edit it in the browser.",
   },
   "cv-french-academic": {

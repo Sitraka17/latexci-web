@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   keywords: [
     "word to latex converter", "docx to latex", "convert word to latex", "word to tex",
     "docx to tex converter", "word equations to latex", "omml to latex",
+    "google docs to latex", "docs to latex",
   ],
   alternates: { canonical: "/tools/word-to-latex" },
   openGraph: {
@@ -48,6 +49,10 @@ const FAQS = [
   {
     q: "Can I convert .odt or .rtf files?",
     a: "The in-browser converter reads .docx. For .odt and .rtf the tool gives you the exact pandoc command to run, or you can re-save the document as .docx in Word or LibreOffice.",
+  },
+  {
+    q: "How do I convert a Google Docs document to LaTeX?",
+    a: "In Google Docs, choose File, Download, Microsoft Word (.docx), then drop that file here. Headings, lists, tables and links come through the same way as from Word.",
   },
   {
     q: "How do I get headings right?",
@@ -85,7 +90,7 @@ export default function WordToLatexPage() {
       <Navbar />
       <main style={{ flex: 1 }}>
         <header className="tool-head">
-          <h1>Word to LaTeX converter</h1>
+          <h1>Word to LaTeX converter (.docx to .tex)</h1>
           <p className="lede">
             Turn a Word .docx into clean LaTeX: headings, lists, booktabs tables, footnotes, figures and Word
             equations, with a report of what to check. It is free: the first file needs no account, the next ones a one-click Google sign-in.
@@ -150,7 +155,16 @@ export default function WordToLatexPage() {
             target). Save, then drop the file here.
           </p>
 
-          <h2><span className="secnum">3</span>This converter or pandoc?</h2>
+          <h2><span className="secnum">3</span>Google Docs to LaTeX</h2>
+          <p>
+            A Google Docs document converts the same way: in Docs, choose <i>File</i>, <i>Download</i>,{" "}
+            <i>Microsoft Word (.docx)</i>, and drop the downloaded file on the converter above. Headings, lists,
+            tables, links and footnotes come through as from Word. For equations made with the Docs equation
+            editor, the result depends on how Docs writes them into the .docx: check each one in the preview
+            after converting.
+          </p>
+
+          <h2><span className="secnum">4</span>This converter or pandoc?</h2>
           <p>
             <a href="https://pandoc.org" rel="noopener">Pandoc</a> converts Word too, from the command line:{" "}
             <code>pandoc file.docx -o file.tex</code> writes the body, and <code>-s</code> makes it a full
@@ -166,7 +180,7 @@ export default function WordToLatexPage() {
             want a clean starting point quickly.
           </p>
 
-          <h2><span className="secnum">4</span>Where to look after converting</h2>
+          <h2><span className="secnum">5</span>Where to look after converting</h2>
           <p>
             Complex tables with merged cells, custom paragraph styles and very long equations are the usual spots
             to tidy by hand. Characters pdfLaTeX cannot typeset (for example Chinese or Arabic script) are
