@@ -833,6 +833,156 @@ export const SYMBOL_NOTES: Record<string, SymbolNote> = {
     pitfall: "Pasting ✓ fails under pdfLaTeX with \"Unicode character not set up for use with LaTeX\". Type \\checkmark.",
     example: { code: "\\checkmark", pkg: "amssymb" },
   },
+  "in": {
+    seo: {
+      title: "Element of in LaTeX: \\in, \\notin and \\ni",
+      description: "\\in is the membership sign, \\notin its negation, \\ni the mirror image. \\epsilon and \\varepsilon are Greek letters, not membership. Each compiled.",
+    },
+    variants: [
+      { code: "\\in", pkg: "", use: "Element of: x \\in A." },
+      { code: "\\notin", pkg: "", use: "Not an element of, better drawn than \\not\\in." },
+      { code: "\\ni", pkg: "", use: "Contains: the mirrored sign, as in A \\ni x." },
+      { code: "\\subset", pkg: "", use: "Between two sets, not between an element and a set." },
+    ],
+    pitfall:
+      "\\epsilon and \\varepsilon are Greek letters: they carry no relation spacing, so x \\epsilon A looks cramped and reads as a product. Use \\in.",
+    example: { code: "x \\in \\{1, 2, 3\\}", pkg: "" },
+  },
+  "mu": {
+    seo: {
+      title: "Mu in LaTeX: \\mu, bold \\mu and the micro sign",
+      description: "\\mu for a mean, \\boldsymbol{\\mu} (amsmath) for a mean vector, and siunitx for the upright micro prefix in units such as micrometres. Each compiled.",
+    },
+    variants: [
+      { code: "\\mu", pkg: "", use: "The letter: a mean, a measure, a coefficient." },
+      { code: "\\boldsymbol{\\mu}", pkg: "amsmath", use: "Bold, for a mean vector: \\mathbf leaves lowercase Greek thin." },
+      { code: "\\qty{5}{\\micro\\metre}", pkg: "siunitx", use: "A measured value with an upright micro prefix (siunitx v3)." },
+      { code: "\\hat{\\mu}", pkg: "", use: "An estimate of the mean." },
+    ],
+    pitfall:
+      "\\mu\\mathrm{m} prints an italic mu, which is not the micro prefix: units are set upright, and siunitx does it for you.",
+    example: { code: "\\mu = \\frac{1}{n} \\sum_{i=1}^{n} x_i", pkg: "" },
+  },
+  "degree": {
+    seo: {
+      title: "Degree symbol in LaTeX: ^\\circ or \\textdegree",
+      description: "90^\\circ works in any formula with no package. \\textdegree is for running text and \\ang{90} (siunitx) handles minutes and seconds too. Each compiled.",
+    },
+    variants: [
+      { code: "90^\\circ", pkg: "", use: "In a formula: an angle, no package needed." },
+      { code: "90\\textdegree", pkg: "", use: "In running text, outside math mode.", text: true },
+      { code: "\\ang{90}", pkg: "siunitx", use: "Angles with consistent spacing; \\ang{12;30;} adds minutes." },
+      { code: "\\degree", pkg: "gensymb", use: "The same command in text and in math." },
+    ],
+    pitfall:
+      "\\degree is not part of LaTeX: without a package such as gensymb it stops with \"Undefined control sequence\". ^\\circ always works in math.",
+    example: { code: "\\sin 30^\\circ = \\frac{1}{2}", pkg: "" },
+  },
+  "floor": {
+    seo: {
+      title: "Floor and ceiling in LaTeX: \\lfloor, \\lceil",
+      description: "\\lfloor x \\rfloor rounds down, \\lceil x \\rceil rounds up. Add \\left and \\right around a fraction so the brackets grow with it. Each form compiled.",
+    },
+    variants: [
+      { code: "\\lfloor x \\rfloor", pkg: "", use: "Floor: the largest integer that is at most x." },
+      { code: "\\lceil x \\rceil", pkg: "", use: "Ceiling: the smallest integer that is at least x." },
+      { code: "\\left\\lfloor \\frac{n}{2} \\right\\rfloor", pkg: "", use: "Brackets that grow with a fraction." },
+      { code: "\\DeclarePairedDelimiter{\\floor}{\\lfloor}{\\rfloor}", pkg: "mathtools", use: "Preamble line that defines \\floor{x}; \\floor*{x} grows.", preamble: true },
+    ],
+    pitfall:
+      "Square brackets [x] are read as an interval or a plain bracket. Around a fraction, \\lfloor without \\left stays small.",
+    example: { code: "\\left\\lfloor \\frac{7}{2} \\right\\rfloor = 3", pkg: "" },
+  },
+  "ln": {
+    seo: {
+      title: "ln in LaTeX: \\ln, \\log and a log with a base",
+      description: "ln typed without the backslash is set as the italic product l n. \\ln, \\log, \\log_{2} and \\exp set the name upright with the right space. Each compiled.",
+    },
+    variants: [
+      { code: "\\ln x", pkg: "", use: "Natural logarithm." },
+      { code: "\\log x", pkg: "", use: "Logarithm; the base depends on the field." },
+      { code: "\\log_{2} n", pkg: "", use: "Logarithm with an explicit base." },
+      { code: "\\ln\\left(\\frac{a}{b}\\right)", pkg: "", use: "Parentheses that grow with the fraction." },
+    ],
+    pitfall:
+      "ln x without the backslash prints two italic letters, read as l times n times x.",
+    example: { code: "\\ln(ab) = \\ln a + \\ln b", pkg: "" },
+  },
+  "Pi": {
+    seo: {
+      title: "Capital Pi in LaTeX: \\Pi or \\prod?",
+      description: "\\Pi is the Greek capital letter; a product takes \\prod, which grows in display math and holds limits. \\varPi (amsmath) is the italic form. Compiled.",
+    },
+    variants: [
+      { code: "\\Pi", pkg: "", use: "The Greek capital letter." },
+      { code: "\\prod_{i=1}^{n} x_i", pkg: "", use: "A product, with limits above and below in display math." },
+      { code: "\\varPi", pkg: "amsmath", use: "Italic capital Pi." },
+      { code: "\\pi", pkg: "", use: "The lowercase letter, 3.14159..." },
+    ],
+    pitfall:
+      "\\Pi_{i=1}^{n} x_i puts the limits to the side and does not grow: write products with \\prod.",
+    example: { code: "n! = \\prod_{k=1}^{n} k", pkg: "" },
+  },
+  "prod": {
+    seo: {
+      title: "Product in LaTeX: \\prod, not \\Pi",
+      description: "\\prod grows in display math and puts limits above and below; \\Pi is a letter and does neither. \\limits for inline formulas, \\coprod for coproducts.",
+    },
+    variants: [
+      { code: "\\prod_{i=1}^{n} x_i", pkg: "", use: "Limits above and below in display math, to the side inline." },
+      { code: "\\prod\\limits_{i=1}^{n} x_i", pkg: "", use: "Limits above and below even in inline math." },
+      { code: "\\coprod_{i} A_i", pkg: "", use: "Coproduct or disjoint union." },
+      { code: "\\Pi", pkg: "", use: "The Greek letter, for a name, not a product." },
+    ],
+    pitfall:
+      "\\Pi_{i=1}^{n} looks close but is a letter: it stays small and its limits go to the side.",
+    example: { code: "n! = \\prod_{k=1}^{n} k", pkg: "" },
+  },
+  "divides": {
+    seo: {
+      title: "Divides in LaTeX: \\mid and \\nmid, not |",
+      description: "a | b typed with the bar key has no space around it. \\mid adds the relation spacing, \\nmid (amssymb) negates it, \\parallel is a double bar. Compiled.",
+    },
+    variants: [
+      { code: "a \\mid b", pkg: "", use: "a divides b, with the spacing of a relation." },
+      { code: "a \\nmid b", pkg: "amssymb", use: "a does not divide b." },
+      { code: "P(A \\mid B)", pkg: "", use: "The same command for a conditional probability." },
+      { code: "\\lvert x \\rvert", pkg: "amsmath", use: "Absolute value: delimiters, not a relation." },
+    ],
+    pitfall:
+      "The keyboard bar | is an ordinary symbol: a|b comes out cramped. Use \\mid between two terms, \\lvert and \\rvert around one.",
+    example: { code: "3 \\mid 12", pkg: "" },
+  },
+  "big O": {
+    seo: {
+      title: "Big-O in LaTeX: O(n), \\mathcal{O} or \\Theta",
+      description: "O(n \\log n) with a plain O is the usual form in computer science, \\mathcal{O} the calligraphic one. With \\Omega and \\Theta for the other bounds. Compiled.",
+    },
+    variants: [
+      { code: "O(n \\log n)", pkg: "", use: "Plain capital O, usual in computer science." },
+      { code: "\\mathcal{O}(n^2)", pkg: "", use: "Calligraphic O, frequent in physics and numerical analysis." },
+      { code: "\\Omega(n)", pkg: "", use: "Lower bound." },
+      { code: "\\Theta(n)", pkg: "", use: "Tight bound, above and below." },
+    ],
+    pitfall:
+      "Write \\log with its backslash: O(n log n) sets log as three italic letters.",
+    example: { code: "T(n) = O(n \\log n)", pkg: "" },
+  },
+  "powerset": {
+    seo: {
+      title: "Power set in LaTeX: \\mathcal{P}(A) or 2^A",
+      description: "Three usual notations for the set of all subsets: \\mathcal{P}(A), \\mathscr{P}(A) with mathrsfs, and 2^A. \\wp is the Weierstrass p. Compiled.",
+    },
+    variants: [
+      { code: "\\mathcal{P}(A)", pkg: "", use: "The most common notation." },
+      { code: "\\mathscr{P}(A)", pkg: "mathrsfs", use: "Script P, more ornate." },
+      { code: "2^A", pkg: "", use: "Short form, since a set of n elements has 2^n subsets." },
+      { code: "\\mathfrak{P}(A)", pkg: "amssymb", use: "Fraktur P, in older German texts." },
+    ],
+    pitfall:
+      "\\wp prints the Weierstrass elliptic function symbol. It looks like a script p but is not the usual power set sign.",
+    example: { code: "|\\mathcal{P}(A)| = 2^{|A|}", pkg: "" },
+  },
 };
 
 export function noteFor(name: string): SymbolNote | undefined {

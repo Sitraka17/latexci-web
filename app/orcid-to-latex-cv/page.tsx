@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import Navbar from "@/components/Navbar";
+import { personSchema } from "@/lib/author";
 import SiteFooter from "@/components/SiteFooter";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { XFig, XRow, XCell, Verbatim, PageImage, type PngSize } from "@/components/ExtractFigure";
@@ -86,7 +87,7 @@ const articleSchema = {
   inLanguage: "en",
   datePublished: "2026-10-18",
   dateModified: "2026-10-18",
-  author: { "@type": "Organization", name: "latexci", url: "https://latexci.com" },
+  author: personSchema,
   mainEntityOfPage: "https://latexci.com/orcid-to-latex-cv",
 };
 
@@ -101,7 +102,7 @@ export default function OrcidToLatexCvPage() {
         <header className="titleblock">
           <h1>From an ORCID record to a LaTeX publication list</h1>
           <p className="subtitle">A worked example on ORCID&rsquo;s test record</p>
-          <p className="authors">latexci.com &middot; API read on {orcid.meta.ranOn}</p>
+          <p className="authors"><Link href="/about" rel="author">Sitraka Forler</Link> &middot; API read on {orcid.meta.ranOn}</p>
         </header>
 
         <section className="abstract" aria-label="Abstract">

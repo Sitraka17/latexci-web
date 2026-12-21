@@ -6,6 +6,7 @@ import { docxToLatex } from "@/lib/word-latex";
 import { useDropzone } from "react-dropzone";
 import dynamic from "next/dynamic";
 import { track } from "@/lib/track";
+import StarNudge from "@/components/StarNudge";
 
 const CodeMirror = dynamic(() => import("@uiw/react-codemirror"), { ssr: false });
 
@@ -287,6 +288,8 @@ export default function WordToLatex() {
           {report && <> Overall assessment: {scoreLabel[report.score]}.</>}
         </p>
       )}
+
+      {done && <StarNudge where="word" />}
 
       {done && anonDone && signedOut && (
         <div className="note">

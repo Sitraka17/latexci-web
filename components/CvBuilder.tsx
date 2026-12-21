@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { track } from "@/lib/track";
+import StarNudge from "@/components/StarNudge";
 import {
   generateCv, orcidPubType, unsupportedChars, lengthWarning, normalizeCv, exampleFor, EXAMPLE_CV, EMPTY_CV, EMPTY_ENTRY, EMPTY_PUB,
   type CvData, type CvEntry, type CvLang, type CvPublication, type PubType,
@@ -127,6 +128,7 @@ export default function CvBuilder() {
   const [loaded, setLoaded] = useState(false);
   const [orcidStatus, setOrcidStatus] = useState<string>("");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "err">("idle");
+  const [used, setUsed] = useState(false); // took the source away at least once
 
   // One-time restore of the saved draft. localStorage only exists after
   // hydration, so this deliberately sets state from an effect. normalizeCv
@@ -176,6 +178,7 @@ export default function CvBuilder() {
   }
 
   function download() {
+    setUsed(true);
     track("cv_download");
     const blob = new Blob([texSource], { type: "application/x-tex;charset=utf-8" });
     const a = document.createElement("a");
@@ -187,6 +190,7 @@ export default function CvBuilder() {
   }
 
   async function copy() {
+    setUsed(true);
     try {
       await navigator.clipboard.writeText(texSource);
       setCopyState("copied");
@@ -198,12 +202,14 @@ export default function CvBuilder() {
   }
 
   async function openInEditor() {
+    setUsed(true);
     track("cv_open", { x: "editor" });
     const LZString = (await import("lz-string")).default;
     window.open(`/tools/preview#s=${LZString.compressToEncodedURIComponent(texSource)}`, "_blank", "noopener");
   }
 
   function openInOverleaf() {
+    setUsed(true);
     track("cv_open", { x: "overleaf" });
     // Overleaf's documented "open a snippet" endpoint: a form POST with `snip`.
     const form = document.createElement("form");
@@ -344,6 +350,7 @@ export default function CvBuilder() {
             <span aria-live="polite">{copyState === "copied" ? "Copied" : copyState === "err" ? "Failed" : "Copy LaTeX"}</span>
           </button>
         </div>
+        {used && <StarNudge where="cv" />}
         {unsupported.length > 0 && (
           <p role="alert" className="note cvb-note">
             <b>Note.</b> pdfLaTeX cannot typeset {unsupported.map((ch) => `“${ch}”`).join(" ")}; they appear as “?” in the source.

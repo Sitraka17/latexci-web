@@ -6,6 +6,7 @@ The tools Overleaf forgot: free, browser-based LaTeX utilities, live at
 - Live preview with PDF export, diff of two LaTeX versions, Word to LaTeX,
   table generator, symbol finder (350+ symbols), 28 templates, CV builder,
   and a BibTeX suite (DOI, arXiv, ISBN, PubMed, ORCID to BibTeX).
+- Made by [Sitraka Forler](https://latexci.com/about).
 - Every tool is free; there is no paid plan.
 - PDF export and Word to LaTeX need a one-click Google sign-in. All other
   tools work without an account.
@@ -15,9 +16,10 @@ The tools Overleaf forgot: free, browser-based LaTeX utilities, live at
 
 ## Stack
 
-Next.js 16 (App Router, React 19, TypeScript), deployed on Vercel. CodeMirror
-editor, KaTeX preview, `diff`, `mammoth` (Word import), Vercel Blob and
-Vercel Analytics. No database. PDF compilation goes through YToTech
+Next.js 16 (App Router, React 19, TypeScript), deployed on Cloudflare Workers
+(OpenNext). CodeMirror
+editor, KaTeX preview, `diff`, `mammoth` (Word import) and Vercel Blob.
+A cookieless counter keeps daily totals in Cloudflare D1. PDF compilation goes through YToTech
 LaTeX-on-HTTP (`app/api/compile-pdf`).
 
 ## Scripts

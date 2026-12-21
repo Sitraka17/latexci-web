@@ -8,6 +8,8 @@ import SiteFooter from "@/components/SiteFooter";
 import CopyButton from "@/components/CopyButton";
 import TrackedLink from "@/components/TrackedLink";
 import FavouriteButton from "@/components/FavouriteButton";
+import StarNudge from "@/components/StarNudge";
+import { personSchema } from "@/lib/author";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { CATEGORIES, type SymbolEntry, type SymbolCategory } from "@/lib/symbols";
 import { noteFor } from "@/lib/symbol-notes";
@@ -33,7 +35,7 @@ import {
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Date the editorial notes were last revised (TechArticle dateModified).
-const NOTES_MODIFIED = "2026-11-02"; // keep equal to NOTES_LASTMOD in app/sitemap.ts
+const NOTES_MODIFIED = "2026-12-21"; // keep equal to NOTES_LASTMOD in app/sitemap.ts
 
 export const dynamicParams = false;
 
@@ -179,6 +181,7 @@ export default async function SymbolPage({ params }: Props) {
         dateModified: NOTES_MODIFIED,
         inLanguage: "en",
         proficiencyLevel: "Beginner",
+        author: personSchema,
         publisher: { "@type": "Organization", name: "latexci", url: "https://latexci.com" },
       }
     : null;
@@ -303,9 +306,10 @@ export default async function SymbolPage({ params }: Props) {
                   </table>
                 </div>
                 <figcaption className="note-caption">
-                  {`Table 1. Ways to write ${sym.name} in LaTeX.`} Every line was compiled with pdfLaTeX
+                  {`Table 1. Ways to write ${name.toLowerCase() === sym.name.toLowerCase() ? sym.name : `“${name}”`} in LaTeX.`} Every line was compiled with pdfLaTeX
                   (TeX Live 2026) loading only the package shown; each rendering is drawn in your
                   browser by KaTeX, and &ldquo;no browser preview&rdquo; marks a command KaTeX cannot draw, though it compiles.
+                  Page by <Link href="/about" rel="author" style={{ color: "var(--accent)" }}>Sitraka Forler</Link>.
                 </figcaption>
               </figure>
               {note.pitfall && (
@@ -413,6 +417,8 @@ export default async function SymbolPage({ params }: Props) {
               </li>
             ))}
           </ul>
+
+          <StarNudge where="symbol" lead="Found your symbol?" />
 
           {/* FAQ */}
           <h2 style={h2}>FAQ</h2>

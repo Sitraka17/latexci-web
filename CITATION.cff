@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If latexci helped with your work, you can cite it as below."
+title: "latexci: free LaTeX tools in the browser"
+type: software
+authors:
+  - family-names: Forler
+    given-names: Sitraka
+url: "https://latexci.com"
+repository-code: "https://github.com/Sitraka17/latexci-web"
+license: MIT
