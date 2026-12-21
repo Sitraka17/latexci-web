@@ -20,7 +20,7 @@ const SECTIONS = [
   {
     title: "1. Acceptance",
     body: [
-      `By accessing latexci (latexci.com), you agree to these Terms of Service. If you do not agree, please do not use the service. These terms were last updated on 7 October 2026.`,
+      `By accessing latexci (latexci.com), you agree to these Terms of Service. If you do not agree, please do not use the service. These terms were last updated on 21 December 2026.`,
     ],
   },
   {
@@ -50,7 +50,7 @@ const SECTIONS = [
     title: "5. Intellectual property",
     body: [
       "**Your content**: any LaTeX documents, templates, or text you create remain your property. We claim no ownership over content you create or upload.",
-      "**Our software**: the latexci website and its code remain the property of their author. No licence to the code is granted beyond using the service.",
+      "**Our software**: the source code of the latexci website is published on GitHub (github.com/Sitraka17/latexci-web) under the MIT licence, which sets out how you may reuse it.",
       "**Templates**: the built-in LaTeX templates are free to copy and use as the basis for your own documents, including commercial and academic work, without attribution.",
     ],
   },

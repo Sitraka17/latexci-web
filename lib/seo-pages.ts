@@ -35,6 +35,13 @@ function collisionSlug(sym: SymbolEntry, slug: string): string {
 // Human names for page titles. Data names are terse search keys ("hbar
 // Planck", "AND"); searchers and SERP snippets need the usual name.
 const DISPLAY_OVERRIDES: Record<string, string> = {
+  in: "Element of",
+  notin: "Not an element of",
+  prod: "Product",
+  powerset: "Power set",
+  "big O": "Big-O",
+  degree: "Degree symbol",
+  divides: "Divides",
   "hbar Planck": "H-bar",
   iff: "If and only if",
   AND: "Logical AND",

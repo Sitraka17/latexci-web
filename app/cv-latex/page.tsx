@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import Navbar from "@/components/Navbar";
+import { personSchema } from "@/lib/author";
 import SiteFooter from "@/components/SiteFooter";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { XFig, XRow, XCell, Verbatim, PageImage, type PngSize } from "@/components/ExtractFigure";
@@ -55,7 +56,7 @@ const articleSchema = {
   inLanguage: "fr",
   datePublished: "2026-10-18",
   dateModified: "2026-10-18",
-  author: { "@type": "Organization", name: "latexci", url: "https://latexci.com" },
+  author: personSchema,
   mainEntityOfPage: "https://latexci.com/cv-latex",
 };
 
@@ -70,7 +71,7 @@ export default function CvLatexPage() {
         <header className="titleblock">
           <h1>Modèle de CV LaTeX gratuit</h1>
           <p className="subtitle">CV académique ou CV d&rsquo;entreprise, en français</p>
-          <p className="authors">latexci.com &middot; modèles et générateur sans compte</p>
+          <p className="authors"><Link href="/about" rel="author">Sitraka Forler</Link> &middot; modèles et générateur sans compte</p>
           <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap", marginTop: "1.6rem" }}>
             <Link href="/tools/cv-builder?lang=fr" className="btn btn-primary">Ouvrir le générateur en français</Link>
             <Link href="/tools/templates/cv-french-academic" className="btn">Modèle de CV académique</Link>

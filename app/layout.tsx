@@ -3,6 +3,7 @@ import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import PageCounter from "@/components/PageCounter";
+import { personSchema } from "@/lib/author";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -102,7 +103,7 @@ export const metadata: Metadata = {
     "bibtex online",
     "overleaf alternative",
   ],
-  authors: [{ name: "Sitraka Forler", url: "https://github.com/Sitraka17" }],
+  authors: [{ name: "Sitraka Forler", url: "https://latexci.com/about" }],
   creator: "Sitraka Forler",
   openGraph: {
     type: "website",
@@ -138,11 +139,7 @@ const organizationSchema = {
   url: "https://latexci.com",
   logo: "https://latexci.com/icon.svg",
   description: "Free LaTeX tools for researchers and students: live preview, diff, Word to LaTeX, BibTeX converters, symbol search, table generator, templates, and CV builder.",
-  founder: {
-    "@type": "Person",
-    name: "Sitraka Forler",
-    url: "https://github.com/Sitraka17",
-  },
+  founder: personSchema,
   sameAs: [
     "https://github.com/Sitraka17/latexci-web",
   ],

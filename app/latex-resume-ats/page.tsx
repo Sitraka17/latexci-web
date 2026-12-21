@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import Navbar from "@/components/Navbar";
+import { personSchema } from "@/lib/author";
 import SiteFooter from "@/components/SiteFooter";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { XFig, XRow, XCell, Verbatim, PageImage, type PngSize } from "@/components/ExtractFigure";
@@ -105,7 +106,7 @@ const articleSchema = {
   inLanguage: "en",
   datePublished: "2026-10-18",
   dateModified: "2026-10-18",
-  author: { "@type": "Organization", name: "latexci", url: "https://latexci.com" },
+  author: personSchema,
   mainEntityOfPage: "https://latexci.com/latex-resume-ats",
 };
 
@@ -120,7 +121,7 @@ export default function LatexResumeAtsPage() {
         <header className="titleblock">
           <h1>Is a LaTeX resume ATS&#8209;friendly?</h1>
           <p className="subtitle">What a text extractor reads from {TEST_IDS.length} test PDFs</p>
-          <p className="authors">latexci.com &middot; experiments run on {META.ranOn}</p>
+          <p className="authors"><Link href="/about" rel="author">Sitraka Forler</Link> &middot; experiments run on {META.ranOn}</p>
         </header>
 
         <section className="abstract" aria-label="Abstract">

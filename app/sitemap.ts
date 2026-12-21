@@ -17,7 +17,7 @@ const SYMBOL_PAGES_LASTMOD = "2026-11-14";
 // 2026-11-14: symbol titles and descriptions name the package, variant table
 // on the note pages, rewritten notes (PR #4).
 // Set this (and the "/" entry below) to the merge day if it lands later.
-const NOTES_LASTMOD = "2026-11-14";
+const NOTES_LASTMOD = "2026-12-21";
 // The category hubs were not touched by PR #4 and keep their 2/11 date.
 const HUBS_LASTMOD = "2026-11-02";
 // CV template pages got new titles, descriptions and a guide link on this date.
@@ -60,8 +60,9 @@ const LAST_MODIFIED: Record<string, string> = {
   "/cv-latex": "2026-10-18",
   "/after-overleaf": "2026-11-20",
   "/pricing": "2026-10-07",
+  "/about": "2026-12-21",
   "/privacy": "2026-11-25",
-  "/terms": "2026-10-06",
+  "/terms": "2026-12-21",
 };
 
 type Entry = {
@@ -98,6 +99,7 @@ const PAGES: Entry[] = [
   { path: "/cv-latex",          changeFrequency: "monthly", priority: 0.8 },
   { path: "/after-overleaf",    changeFrequency: "monthly", priority: 0.85 },
   { path: "/pricing",           changeFrequency: "monthly", priority: 0.9 },
+  { path: "/about",             changeFrequency: "yearly",  priority: 0.6 },
   { path: "/privacy",           changeFrequency: "yearly",  priority: 0.3 },
   { path: "/terms",             changeFrequency: "yearly",  priority: 0.3 },
 ];

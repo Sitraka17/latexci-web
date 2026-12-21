@@ -5,6 +5,7 @@ import { toHtmlDocument, toPlainText, toRichHtml, type FormatResult } from "@/li
 import type { BibFormatter } from "@/lib/bib-format";
 import { identifierLookup, readHandoff } from "@/lib/bib-handoff";
 import { track } from "@/lib/track";
+import StarNudge from "@/components/StarNudge";
 import "@/app/tools/bibtex/bibtex.css";
 
 // The formatter, citeproc-js (about 190 kB gzipped, served unminified from
@@ -106,6 +107,7 @@ export default function BibFormatTool({
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [ident, setIdent] = useState("");
+  const [copied, setCopied] = useState(false);
   const [looking, setLooking] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const identRef = useRef<HTMLInputElement>(null);
@@ -324,7 +326,7 @@ export default function BibFormatTool({
                   type="button" className="btn btn-primary" disabled={!shown || n === 0 || busy}
                   onClick={async () => {
                     const ok = await copyRich(toRichHtml(result), toPlainText(result));
-                    if (ok) track("fmt_copy", { x: styleId });
+                    if (ok) { track("fmt_copy", { x: styleId }); setCopied(true); }
                     flash(ok ? `Copied ${plural(n, "reference")} with italics and indent. Paste into Word or Google Docs.` : "Copy failed: select the list and copy it by hand.");
                   }}
                 >
@@ -334,7 +336,7 @@ export default function BibFormatTool({
                   type="button" className="btn" disabled={!shown || n === 0 || busy}
                   onClick={async () => {
                     const ok = await copyPlain(toPlainText(result));
-                    if (ok) track("fmt_copy", { x: `${styleId}:text` });
+                    if (ok) { track("fmt_copy", { x: `${styleId}:text` }); setCopied(true); }
                     flash(ok ? `Copied ${plural(n, "reference")} as plain text.` : "Copy failed.");
                   }}
                 >
@@ -350,6 +352,8 @@ export default function BibFormatTool({
                 </button>
                 <span className="bib-stats" role="status">{status}</span>
               </div>
+
+              {copied && <StarNudge where="formatter" />}
 
               {error && <p className="bib-msg is-error" role="alert"><b>Error.</b> {error}</p>}
 
