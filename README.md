@@ -4,7 +4,7 @@ The tools Overleaf forgot: free, browser-based LaTeX utilities, live at
 [latexci.com](https://latexci.com).
 
 - Live preview with PDF export, diff of two LaTeX versions, Word to LaTeX,
-  table generator, symbol finder (350+ symbols), 28 templates, CV builder,
+  table generator, symbol finder (350+ symbols), 28 templates, CV builder, resume ATS checker,
   and a BibTeX suite (DOI, arXiv, ISBN, PubMed, ORCID to BibTeX).
 - Made by [Sitraka Forler](https://latexci.com/about).
 - Every tool is free; there is no paid plan.

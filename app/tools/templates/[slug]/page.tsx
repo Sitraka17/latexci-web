@@ -119,7 +119,7 @@ export default async function TemplatePage({ params }: Props) {
             <p style={{ ...para, marginTop: "-0.75rem", marginBottom: "1.5rem" }}>
               {t.id.startsWith("cv-french") || t.id === "cv-academic-photo"
                 ? <span lang="fr">Guide&nbsp;: <Link href="/cv-latex" hrefLang="fr" style={{ color: "var(--accent)" }}>modèle de CV LaTeX en français, typographie et usages</Link>.</span>
-                : <>Guide: <Link href="/latex-resume-ats" style={{ color: "var(--accent)" }}>is a LaTeX resume ATS-friendly? Text extraction tests</Link>.</>}
+                : <>Guide: <Link href="/latex-resume-ats" style={{ color: "var(--accent)" }}>is a LaTeX resume ATS-friendly? Text extraction tests</Link>. Check your PDF: <Link href="/tools/ats-checker" style={{ color: "var(--accent)" }}>resume ATS checker</Link>.</>}
             </p>
           )}
 

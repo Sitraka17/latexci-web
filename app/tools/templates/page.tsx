@@ -59,6 +59,7 @@ const appSchema = {
 const RELATED_TOOLS = [
   { label: "Live LaTeX Preview", href: "/tools/preview" },
   { label: "CV Generator",       href: "/tools/cv-builder" },
+  { label: "Resume ATS Checker", href: "/tools/ats-checker" },
   { label: "Symbol Search",      href: "/tools/symbols" },
   { label: "Table Generator",    href: "/tools/table" },
   { label: "BibTeX Tools",       href: "/tools/bibtex" },

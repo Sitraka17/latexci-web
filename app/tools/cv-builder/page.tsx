@@ -93,6 +93,7 @@ export default function CvBuilderPage() {
           </p>
           <p className="lede" style={{ marginTop: "0.6rem", fontSize: "0.98rem" }}>
             <b>Guides.</b> <Link href="/latex-resume-ats">Is a LaTeX resume ATS-friendly?</Link> &middot;{" "}
+            <Link href="/tools/ats-checker">Check a resume PDF</Link> &middot;{" "}
             <Link href="/orcid-to-latex-cv">ORCID to a LaTeX publication list</Link> &middot;{" "}
             <Link href="/cv-latex" hrefLang="fr" lang="fr">Modèle de CV LaTeX en français</Link>
           </p>
@@ -150,7 +151,8 @@ export default function CvBuilderPage() {
           <p>
             Applying through a job portal? Read{" "}
             <Link href="/latex-resume-ats">how applicant tracking systems read a LaTeX PDF</Link>: the tests there
-            include both layouts of this builder.
+            include both layouts of this builder. Once you have your PDF, drop it in the{" "}
+            <Link href="/tools/ats-checker">resume ATS checker</Link> to read the text it contains.
           </p>
 
           <h2>Appendix A&ensp;Questions</h2>

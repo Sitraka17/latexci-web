@@ -105,7 +105,7 @@ const articleSchema = {
   headline: "Is a LaTeX resume ATS-friendly? What a text extractor sees",
   inLanguage: "en",
   datePublished: "2026-10-18",
-  dateModified: "2026-10-18",
+  dateModified: "2026-12-22",
   author: personSchema,
   mainEntityOfPage: "https://latexci.com/latex-resume-ats",
 };
@@ -135,6 +135,11 @@ export default function LatexResumeAtsPage() {
             produced broken or misplaced text in at least one extractor.
           </p>
         </section>
+
+        <p className="note">
+          <b>Check your own.</b> The <Link href="/tools/ats-checker">LaTeX resume ATS checker</Link> looks for these
+          problems in your PDF, in your browser, and gives the LaTeX that fixes each one.
+        </p>
 
         <h2><span className="secnum">1</span>Method</h2>
         <p>
@@ -368,7 +373,7 @@ export default function LatexResumeAtsPage() {
           <li><b>Dates on the title line.</b> Inline dates stayed in place in every reading; a date column in its own box did not (Table 3).</li>
           <li><b>Words, not icons.</b> Write &ldquo;Email:&rdquo; or nothing; separate contact items with a bar, not wide spaces (Figure 4).</li>
           <li><b>Fill the PDF metadata.</b> hyperref writes a title and an author into the file (Figure 8).</li>
-          <li><b>Read your own PDF.</b> Run <code>pdftotext</code> in both modes and read the result from top to bottom (Figure 9).</li>
+          <li><b>Read your own PDF.</b> Run <code>pdftotext</code> in both modes and read the result from top to bottom (Figure 9), or drop it in the <Link href="/tools/ats-checker">ATS checker</Link>.</li>
         </ol>
         <figure style={{ margin: "1.5rem 0 0" }}>
           <XFig>

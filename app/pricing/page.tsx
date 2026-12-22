@@ -28,6 +28,7 @@ const TOOLS: { name: string; href: string; note: string }[] = [
   { name: "LaTeX diff", href: "/tools/diff", note: "with downloadable patch" },
   { name: "Table generator", href: "/tools/table", note: "booktabs output" },
   { name: "CV generator", href: "/tools/cv-builder", note: "with ORCID import" },
+  { name: "Resume ATS checker", href: "/tools/ats-checker", note: "read in your browser" },
   { name: "Templates", href: "/tools/templates", note: "28 papers, theses, CVs and slides" },
   { name: "Symbol search", href: "/tools/symbols", note: "350+ symbols with live preview" },
 ];

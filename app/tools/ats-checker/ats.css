@@ -1,0 +1,59 @@
+/* /tools/ats-checker */
+.ats { max-width: 1100px; margin: 0 auto; padding: 0.25rem 1.25rem 0; box-sizing: border-box; }
+.tool-frame.ats-drop {
+  border: 1px dashed var(--fg-muted); padding: 1.6rem 1.5rem; cursor: pointer; color: var(--fg);
+  display: flex; align-items: center; justify-content: center; gap: 1.1rem; font-family: var(--font-sans);
+}
+.tool-frame.ats-drop:hover, .tool-frame.ats-drop.is-active { border-color: var(--fg); background: var(--surface2); }
+.tool-frame.ats-drop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ats-drop svg { color: var(--fg-muted); flex-shrink: 0; }
+.ats-drop-main { font-size: 1rem; font-weight: 700; margin: 0 0 0.2rem; }
+.ats-drop-sub { font-size: 0.88rem; color: var(--fg-muted); margin: 0; }
+.ats .note.ats-error { color: var(--red); }
+
+.ats-title { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; line-height: 1.3; margin: 1.9rem 0 1rem; }
+.ats-name { overflow-wrap: anywhere; }
+.ats-cols { display: grid; gap: 1.75rem 2.25rem; align-items: start; margin-top: 1rem; grid-template: "text list" auto "table list" 1fr / minmax(0, 1fr) minmax(0, 1fr); }
+.ats-cols.is-clean { grid-template: "text list" auto "text table" 1fr / minmax(0, 1fr) minmax(0, 1fr); }
+.ats-left { grid-area: text; }
+.ats-right { grid-area: list; }
+.ats-table { grid-area: table; }
+.ats-left figure { margin: 0; }
+.ats-left .xfig-page { overflow: hidden; }
+.ats-left .xfig-page img { max-width: 100%; height: auto; }
+.ats-modes { display: flex; border-bottom: 1px solid var(--border); }
+.ats-modes button {
+  flex: 1; padding: 0.55rem 0.5rem; border: 0; border-bottom: 2px solid transparent; background: none;
+  font-family: var(--font-serif); font-size: 0.95rem; color: var(--fg-muted); cursor: pointer;
+}
+.ats-modes button[aria-pressed="true"] { color: var(--fg); font-weight: 700; border-bottom-color: var(--accent); }
+.ats-modes button:focus-visible, .ats-text:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ats-text { max-height: 32rem; overflow-y: auto; padding: 0.75rem 0.9rem; }
+
+.ats-findings { list-style: none; counter-reset: f; margin: 0; padding: 0; font-family: var(--font-serif); }
+.ats-finding { counter-increment: f; padding: 0.9rem 0 1.1rem 1.9rem; border-top: 1px solid var(--border); position: relative; }
+.ats-finding:first-child { border-top: 0; padding-top: 0; }
+.ats-finding::before { content: counter(f); position: absolute; left: 0; font-weight: 700; font-size: 1.08rem; line-height: 1.4; }
+.ats-finding h3 { font-size: 1.08rem; line-height: 1.4; font-weight: 700; margin: 0 0 0.3rem; }
+.ats-level { font-weight: 400; font-variant: small-caps; letter-spacing: 0.03em; margin-left: 0.35rem; white-space: nowrap; }
+.ats-level.is-fix { color: var(--red); }
+.ats-level.is-check { color: var(--amber); }
+.ats-finding p { font-size: 1rem; line-height: 1.55; margin: 0 0 0.55rem; }
+.ats-finding code, .ats-fix pre { font-family: var(--font-tt); }
+.ats-finding .ats-evidence { font-size: 0.95rem; }
+.ats-evidence span { color: var(--fg-muted); }
+.ats-evidence code { display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; background: var(--surface2); padding: 0 0.35rem; margin: 0 0.3rem 0.2rem 0; white-space: pre-wrap; }
+.ats-fix { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; border: 1px solid var(--border); background: var(--surface); padding: 0.55rem 0.7rem; }
+.ats-fix pre { margin: 0; font-size: 0.84rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.ats-found td { font-size: 0.95rem; padding: 0.35rem 0.6rem; overflow-wrap: anywhere; }
+.ats-found td:first-child { white-space: nowrap; width: 6rem; overflow-wrap: normal; }
+.ats-found i { color: var(--fg-muted); }
+.ats-paper { margin-top: 1rem; padding-bottom: 3.5rem; width: 100%; box-sizing: border-box; }
+
+@media (max-width: 860px) {
+  .ats-cols, .ats-cols.is-clean { grid-template: "text" "list" "table" / minmax(0, 1fr); }
+  .ats-text { max-height: 19rem; }
+}
+@media (max-width: 480px) {
+  .tool-frame.ats-drop { padding: 1.2rem 1rem; gap: 0.9rem; }
+}
