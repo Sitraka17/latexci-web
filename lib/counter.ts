@@ -36,6 +36,7 @@ export const COUNTER_TYPES = [
   "cv_open",        // CV builder: opened elsewhere (x = overleaf, editor)
   "cv_copy",        // CV builder: LaTeX source copied
   "star_click",     // "Star latexci on GitHub" (x = where)
+  "ats_check",      // ATS checker: PDF read (x = findings: 0, 1-2, 3-up)
 ] as const;
 export type CounterType = (typeof COUNTER_TYPES)[number];
 

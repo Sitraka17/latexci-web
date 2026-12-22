@@ -1,0 +1,61 @@
+{
+ "findings": [
+  {
+   "id": "accents",
+   "level": "fix",
+   "evidence": [
+    "Zo¨e",
+    "M¨uller",
+    "Universit¨at"
+   ]
+  },
+  {
+   "id": "dates",
+   "level": "fix",
+   "evidence": [
+    "2021–2024",
+    "2019–2021"
+   ]
+  },
+  {
+   "id": "columns",
+   "level": "check",
+   "evidence": [
+    "Skills   Experience",
+    "Python, SQL, R   Data Engineer, Acme Analytics",
+    "Spark, Airflow   Built the nightly billing pipeline"
+   ]
+  },
+  {
+   "id": "icons",
+   "level": "check",
+   "evidence": [
+    "#",
+    "[U+0083]",
+    "ï"
+   ]
+  }
+ ],
+ "text": "Zo¨e M¨uller\n# zoe.muller@example.com  +33 6 12 34 56 78 ï in/zoemuller\nSkills\nPython, SQL, R\nSpark, Airflow\nDocker, Git\nLanguages\nGerman (native)\nFrench (C1)\nEnglish (C1)\nExperience\nData Engineer, Acme Analytics\nBuilt the nightly billing pipeline\nCut report latency from 6 h to 40 min\nData Analyst, Northwind Bank\nAutomated the monthly risk dashboard\n2021–2024\n2019–2021\nEducation\nMSc Statistics, Universit¨at Z¨urich, 2019",
+ "rows": "Zo¨e M¨uller\n# zoe.muller@example.com  +33 6 12 34 56 78 ï in/zoemuller\nSkills   Experience\nPython, SQL, R   Data Engineer, Acme Analytics   2021–2024\nSpark, Airflow   Built the nightly billing pipeline\nDocker, Git   Cut report latency from 6 h to 40 min\nData Analyst, Northwind Bank   2019–2021\nLanguages\nAutomated the monthly risk dashboard\nGerman (native)\nFrench (C1)\nEducation\nEnglish (C1)\nMSc Statistics, Universit¨at Z¨urich, 2019",
+ "email": "zoe.muller@example.com",
+ "phone": "+33 6 12 34 56 78",
+ "headings": [
+  "Skills",
+  "Languages",
+  "Experience",
+  "Education"
+ ],
+ "fonts": [
+  "CMBX12",
+  "FontAwesome5Free-Solid",
+  "CMR10",
+  "FontAwesome5Brands-Regular",
+  "CMBX10"
+ ],
+ "words": 62,
+ "pageCount": 1,
+ "pagesRead": 1,
+ "title": "",
+ "tex": true
+}

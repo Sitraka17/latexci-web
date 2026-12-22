@@ -148,7 +148,9 @@ export default function CvLatexPage() {
           sur «{NB}Langues{NB}» fonctionne. Notre{" "}
           <Link href="/latex-resume-ats" hrefLang="en">test d&rsquo;extraction de texte (en anglais)</Link>{" "}
           détaille les autres pièges{NB}: accents sans <code style={codeStyle}>{"\\usepackage[T1]{fontenc}"}</code>,
-          deux colonnes, icônes.
+          deux colonnes, icônes. Pour contrôler votre propre PDF, déposez-le dans le{" "}
+          <Link href="/tools/ats-checker" hrefLang="en">vérificateur de CV (en anglais)</Link>{NB}: il est lu dans
+          votre navigateur, sans envoi.
         </p>
         <p>
           Un dernier réglage concerne les listes. Par défaut, babel french remplace les puces des listes{" "}

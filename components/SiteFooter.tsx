@@ -24,6 +24,7 @@ const TOOLS = [
   { label: "Table Generator",href: "/tools/table" },
   { label: "Templates",      href: "/tools/templates" },
   { label: "CV Generator",   href: "/tools/cv-builder" },
+  { label: "Resume ATS Checker", href: "/tools/ats-checker" },
 ];
 
 const LEARN = [
