@@ -161,6 +161,7 @@ function failure(err: unknown): string {
   const name = (err as { name?: string } | null)?.name;
   if (name === "PasswordException") return "This PDF is protected by a password. Export a copy without one and try again.";
   if (name === "InvalidPDFException") return "This file is not a readable PDF. It may be damaged or only renamed to .pdf.";
+  if (!("withResolvers" in Promise)) return "Your browser is too old to read PDFs here. Update it, or use another one, and try again.";
   return "The PDF could not be read in this browser. Reload the page and try again, or try another browser.";
 }
 
