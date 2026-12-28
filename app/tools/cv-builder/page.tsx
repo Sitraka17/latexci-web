@@ -152,7 +152,8 @@ export default function CvBuilderPage() {
             Applying through a job portal? Read{" "}
             <Link href="/latex-resume-ats">how applicant tracking systems read a LaTeX PDF</Link>: the tests there
             include both layouts of this builder. Once you have your PDF, drop it in the{" "}
-            <Link href="/tools/ats-checker">resume ATS checker</Link> to read the text it contains.
+            <Link href="/tools/ats-checker">resume ATS checker</Link> to read the text it contains. The{" "}
+            <Link href="/tools/templates/letter">cover letter template</Link> uses the same kind of header.
           </p>
 
           <h2>Appendix A&ensp;Questions</h2>
