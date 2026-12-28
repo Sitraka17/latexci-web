@@ -21,7 +21,7 @@ const NOTES_LASTMOD = "2026-12-21";
 // The category hubs were not touched by PR #4 and keep their 2/11 date.
 const HUBS_LASTMOD = "2026-11-02";
 // CV template pages got new titles, descriptions and a guide link on this date.
-const CV_TEMPLATES_LASTMOD = "2026-12-22";
+const CV_TEMPLATES_LASTMOD = "2026-12-29";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -54,7 +54,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/tools/doi-to-apa": "2026-11-20",
   "/tools/symbols": "2026-10-25",
   "/tools/templates": "2026-10-25",
-  "/tools/cv-builder": "2026-12-22",
+  "/tools/cv-builder": "2026-12-29",
   "/tools/ats-checker": "2026-12-22",
   "/latex-resume-ats": "2026-12-22",
   "/orcid-to-latex-cv": "2026-10-18",

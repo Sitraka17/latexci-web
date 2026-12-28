@@ -163,6 +163,32 @@ export default async function TemplatePage({ params }: Props) {
                 Rather fill a form? The <Link href="/tools/cv-builder" style={{ color: "var(--accent)" }}>CV builder</Link> writes
                 this layout for you and escapes the special characters
                 {t.id === "cv" ? <>; it can also import your publications from ORCID (<Link href="/orcid-to-latex-cv" style={{ color: "var(--accent)" }}>how it works</Link>)</> : null}.
+                {" "}For the letter that goes with it, use the <Link href="/tools/templates/letter" style={{ color: "var(--accent)" }}>LaTeX cover letter template</Link>.
+              </p>
+            </>
+          )}
+
+          {t.id === "letter" && (
+            <>
+              <h2 style={h2}>How to fill this cover letter</h2>
+              <ol style={{ ...para, paddingLeft: "1.3rem", listStyle: "decimal" }}>
+                <li>Copy the name and contact line from your CV, so that the two documents read as one application.</li>
+                <li>Name the recipient if you can, and keep the subject line: it says which position the letter is for.</li>
+                <li>Replace every text in square brackets, then search the source for <code style={{ fontFamily: "var(--font-mono), monospace" }}>[</code> to make sure none is left.</li>
+                <li>Keep it to one page. If it runs over, cut a sentence before you touch the margins.</li>
+                <li>Compile with pdfLaTeX, and save the letter under a clear name, such as <i>name-cover-letter.pdf</i>.</li>
+              </ol>
+              <h2 style={h2}>Article class or letter class?</h2>
+              <p style={para}>
+                LaTeX has a <code style={{ fontFamily: "var(--font-mono), monospace" }}>letter</code> class, with commands for the
+                address, the opening and the closing. It places these blocks its own way, which suits correspondence
+                more than an application. This template uses <code style={{ fontFamily: "var(--font-mono), monospace" }}>article</code>,
+                so the header can match your CV and every line stays where you put it.
+              </p>
+              <p style={para}>
+                No CV yet? The <Link href="/tools/cv-builder" style={{ color: "var(--accent)" }}>CV builder</Link> writes one
+                from a form, or start from the <Link href="/tools/templates/cv" style={{ color: "var(--accent)" }}>academic</Link> or{" "}
+                <Link href="/tools/templates/cv-photo" style={{ color: "var(--accent)" }}>one-page</Link> template.
               </p>
             </>
           )}

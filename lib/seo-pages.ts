@@ -552,6 +552,11 @@ export const CV_TEMPLATE_SEO: Record<string, { title: string; description: strin
     h1: "LaTeX resume template with photo",
     description: "Free one-page LaTeX resume template with an optional photo: experience with results, skills, projects. Copy the source or edit it in the browser.",
   },
+  letter: {
+    title: "LaTeX Cover Letter Template: Free, One Page",
+    h1: "LaTeX cover letter template",
+    description: "Free one-page LaTeX cover letter template for a job or academic application, with the header of your CV. Copy the source or edit it in the browser.",
+  },
   "cv-french-academic": {
     title: "Modèle de CV académique LaTeX en français (gratuit)",
     description: "Modèle de CV académique LaTeX gratuit en français : formation, publications par type, financements, enseignement, jurys. Source complète à copier.",
